@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Playfair Display", serif;
+
+  --color-bg: #F5F5F4;
+  --color-ink: #141414;
+  --color-accent: #FF4E00;
+  --color-muted: #8E9299;
+  --color-line: rgba(20, 20, 20, 0.1);
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif tracking-tight;
+  }
+}
+
+.markdown-body {
+  @apply prose prose-sm max-w-none prose-headings:font-serif prose-headings:mb-4 prose-p:mb-4 prose-li:mb-2 break-words;
+}
+
+.markdown-body table {
+  @apply block w-full overflow-x-auto border-collapse mb-8;
+}
+
+.markdown-body th, .markdown-body td {
+  @apply border border-line p-3 text-left min-w-[120px];
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.data-grid {
+  background-image: radial-gradient(var(--color-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
